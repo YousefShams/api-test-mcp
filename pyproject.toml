@@ -1,0 +1,23 @@
+[project]
+name = "api-test-mcp"
+version = "3.0.0"
+description = "An MCP server that lets an AI assistant test an HTTP API with throwaway test users. One engine, one pack per API."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx2>=2.10,<3",
+    "jsonschema>=4.20,<5",
+    "pyyaml>=6,<7",
+]
+
+[project.scripts]
+api-test-mcp = "api_test_mcp.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv]
+# `uvx --from <this folder>` rebuilds when any engine file changes, not only pyproject.toml.
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*" }]
