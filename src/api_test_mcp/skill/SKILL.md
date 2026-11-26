@@ -1,6 +1,6 @@
 ---
 name: api-test-setup
-description: Sets up an AI assistant to test an HTTP API through the api-test-mcp MCP server, from the API's testing docs, its code, a project that uses it, or only its URL or docs page. Writes the API's pack (api.toml and instructions/main.md) and registers the server with the assistant's MCP host. Use when the user wants to set up, add or change API testing, gives an API or API docs URL to test, or wants to write or fix an api.toml or a pack's main.md.
+description: Sets up an AI assistant to test an HTTP API through the api-test-mcp MCP server, from the API's testing docs, its code, a project that uses it, or only its URL or docs page. Writes the API's pack (api.toml and instructions/main.md) and registers the server with the assistant's MCP host. Use when the user wants to set up, add or change API testing, gives an API or API docs URL to test, wants to write or fix an api.toml or a pack's main.md, or wants an existing pack's test server to start.
 ---
 
 # Set up API testing
@@ -13,7 +13,9 @@ The api-test-mcp engine is an MCP server that lets an AI assistant test an HTTP 
   instructions/main.md   a briefing for the tester: side effects, test users, what not to test
 ```
 
-**Engine:** `<<ENGINE>>`. Every command below runs it as `uvx --from "<<ENGINE>>" api-test-mcp …`, which needs uv (`curl -LsSf https://astral.sh/uv/install.sh | sh`). If the engine says UNKNOWN, ask the user for the Git URL or folder of the api-test-mcp engine.
+**Engine:** `<<ENGINE>>`. Every command below runs it as `uvx --from "<<ENGINE>>" api-test-mcp …`. If the engine says UNKNOWN, ask the user for the Git URL or folder of the api-test-mcp engine.
+
+**First, make sure uv is installed:** `uv --version`, or `~/.local/bin/uv --version`. If it is missing, tell the user and install it: `brew install uv` where Homebrew is available, since desktop apps then find `uvx` on their PATH; otherwise `curl -LsSf https://astral.sh/uv/install.sh | sh`. The server cannot start without it.
 
 Read the reference before writing api.toml: reference.md next to this file, or below if `setup-guide` printed this.
 
