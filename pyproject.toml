@@ -1,6 +1,6 @@
 [project]
 name = "api-test-mcp"
-version = "3.0.1"
+version = "3.0.2"
 description = "An MCP server that lets an AI assistant test an HTTP API with throwaway test users. One engine, one pack per API."
 readme = "README.md"
 requires-python = ">=3.15"

@@ -320,7 +320,9 @@
 
   var lastHeight = 0;
   function reportSize() {
-    var height = Math.ceil(document.documentElement.scrollHeight);
+    // The height of the content, not scrollHeight: on the root element scrollHeight is never less than the frame's
+    // own height, so a frame the host made tall (or that Logs once filled) could never shrink back.
+    var height = Math.ceil(document.documentElement.getBoundingClientRect().height);
     if (height === lastHeight) return;
     lastHeight = height;
     notify("ui/notifications/size-changed", { height: height });
