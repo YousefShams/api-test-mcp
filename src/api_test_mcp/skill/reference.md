@@ -134,7 +134,7 @@ Raising an exception stops the call, and the assistant sees the message.
 
 ## Connecting the server
 
-Any MCP host that can start a stdio server works. The server's command is `uvx` and its arguments are `--from <engine> api-test-mcp --pack <pack folder>`, where `<engine>` is the released engine, `git+https://github.com/yousef-shams-akqa/api-test-mcp@v3.0.2`, or a local checkout.
+Any MCP host that can start a stdio server works. The server's command is `uvx` and its arguments are `--from <engine> api-test-mcp --pack <pack folder>`, where `<engine>` is the released engine, `git+https://github.com/YousefShams/api-test-mcp@v3.0.2`, or a local checkout.
 
 | Host | Where | Shape |
 |---|---|---|
@@ -152,7 +152,7 @@ For example, in `.mcp.json`:
   "mcpServers": {
     "orders-api-test": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/yousef-shams-akqa/api-test-mcp@v3.0.2", "api-test-mcp", "--pack", ".api-test"]
+      "args": ["--from", "git+https://github.com/YousefShams/api-test-mcp@v3.0.2", "api-test-mcp", "--pack", ".api-test"]
     }
   }
 }

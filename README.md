@@ -6,13 +6,13 @@ It has two parts:
 - **The engine** (this repo) works with any API.
 - **A pack** (one folder, usually `.api-test/` in your project) describes one API: where it is, how test users sign in, and what is risky to call. Your assistant writes it for you.
 
-> **AI assistants:** to set up an API, run `uvx --from git+https://github.com/yousef-shams-akqa/api-test-mcp@v3.0.2 api-test-mcp setup-guide` and follow what it prints.
+> **AI assistants:** to set up an API, run `uvx --from git+https://github.com/YousefShams/api-test-mcp@v3.0.2 api-test-mcp setup-guide` and follow what it prints.
 
 ## Set up a new API
 
 1. Install uv: `brew install uv` (or `curl -LsSf https://astral.sh/uv/install.sh | sh`).
 2. Send your AI assistant this message, with your API's test URL or docs page:
-   > Set up API testing for https://api-staging.example.com using https://github.com/yousef-shams-akqa/api-test-mcp
+   > Set up API testing for https://api-staging.example.com using https://github.com/YousefShams/api-test-mcp
 
    If you have testing docs (QA notes, test accounts, a Postman collection), attach them too.
 3. Answer its few questions, then confirm what it shows you: the **allowed hosts** (never production) and the **risky calls** (emails, SMS, payments, deletes).
@@ -24,7 +24,7 @@ If the project has `.api-test/` and an MCP config (`.mcp.json`), install uv, ope
 
 ## When something goes wrong
 
-- **The server doesn't connect:** run `uvx --from git+https://github.com/yousef-shams-akqa/api-test-mcp@v3.0.2 api-test-mcp check --pack .api-test`. It says what to fix.
+- **The server doesn't connect:** run `uvx --from git+https://github.com/YousefShams/api-test-mcp@v3.0.2 api-test-mcp check --pack .api-test`. It says what to fix.
 - **`... is not in the pack's allowed_hosts`:** the guard against production is working. Add the host only if it's a test environment.
 - **A change doesn't show up:** reconnect the MCP server or start a new session.
 
